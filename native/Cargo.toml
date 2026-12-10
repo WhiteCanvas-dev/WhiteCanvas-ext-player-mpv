@@ -1,0 +1,27 @@
+[package]
+name = "player-mpv"
+version = "0.3.2"
+edition = "2021"
+
+# WhiteCanvas 本体（src-tauri）のワークスペースとは独立したバイナリ。
+# ビルド後の出力（target/release/player-mpv.exe）を ../bin/windows/plugin.exe にコピーする。
+# mpv の部品（libmpv-2.dll）はリンクせず、実行時に同じフォルダから読む（LGPL の部品を差し替えられるように）。
+
+[[bin]]
+name = "player-mpv"
+path = "src/main.rs"
+
+[dependencies]
+serde_json = "1"
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.61", features = [
+  "Win32_Foundation",
+  "Win32_System_LibraryLoader",
+  "Win32_UI_HiDpi",
+  "Win32_UI_WindowsAndMessaging",
+] }
+
+[profile.release]
+opt-level = "s"
+strip = true

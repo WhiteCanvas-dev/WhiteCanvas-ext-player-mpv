@@ -1,0 +1,9 @@
+{
+  "files": [
+    {
+      "path": "bin/windows/libmpv-2.dll",
+      "url": "https://github.com/WhiteCanvas-dev/WhiteCanvas-mpv/releases/download/v0.42.0-1/libmpv-2.dll",
+      "sha256": "54a8ba523f89bdb525ccaac1147dc80ee43be5886a4d386ba8034f0a04f7e253"
+    }
+  ]
+}

@@ -1,0 +1,137 @@
+{
+  "id": "player-mpv",
+  "name": "動画プレーヤー拡張（mpv）",
+  "nameKey": "playerMpv.manifest.name",
+  "description": "アプリの中で再生できない形式の動画（wmv・flv・avi など）を mpv で再生し、古い動画を GPU の超解像（NVIDIA RTX Video Super Resolution / Intel VSR）やアップスケーラー（Anime4K・ArtCNN・自分で入れたシェーダー）で高画質にして再生します。変換はしません。",
+  "descriptionKey": "playerMpv.manifest.description",
+  "author": "WhiteCanvas Dev",
+  "version": "0.3.2",
+  "minAppVersion": "0.1.0",
+  "type": "plugin",
+  "runtime": "native",
+  "permissions": [
+    "window:embed"
+  ],
+  "nativeEntry": {
+    "windows": "bin/windows/plugin.exe"
+  },
+  "provides": [
+    "player:mpv.info",
+    "player:mpv.open",
+    "player:mpv.command",
+    "player:mpv.state",
+    "player:mpv.close",
+    "player:mpv.shaderPresets",
+    "player:mpv.importShader",
+    "player:mpv.removeShader"
+  ],
+  "locales": {
+    "ja": "locales/ja.json",
+    "en": "locales/en.json"
+  },
+  "settings": {
+    "mode": {
+      "type": "select",
+      "label": "mpv で再生する動画",
+      "labelKey": "playerMpv.settings.mode.label",
+      "description": "「再生できない形式だけ」では、ふだんはアプリの中のプレーヤーを使い、再生できなかった動画だけを mpv に回します。超解像とアップスケーラーは、mpv で再生する動画にだけ効きます。",
+      "descriptionKey": "playerMpv.settings.mode.description",
+      "options": [
+        {
+          "label": "アプリが再生できない形式だけ",
+          "labelKey": "playerMpv.settings.mode.options.fallback",
+          "value": "fallback"
+        },
+        {
+          "label": "すべての動画",
+          "labelKey": "playerMpv.settings.mode.options.all",
+          "value": "all"
+        }
+      ],
+      "default": "fallback"
+    },
+    "hwdec": {
+      "type": "boolean",
+      "label": "GPU で復号する",
+      "labelKey": "playerMpv.settings.hwdec.label",
+      "description": "オフにすると CPU だけで復号します。映像が乱れるときに試してください。",
+      "descriptionKey": "playerMpv.settings.hwdec.description",
+      "default": true
+    },
+    "super_resolution": {
+      "type": "boolean",
+      "label": "超解像（高画質化）",
+      "labelKey": "playerMpv.settings.superResolution.label",
+      "description": "GPU の映像処理で、画面より小さい動画を拡大しながら高画質にします。ビューアーのボタンでも切り替えられます。",
+      "descriptionKey": "playerMpv.settings.superResolution.description",
+      "default": false
+    },
+    "super_resolution_method": {
+      "type": "select",
+      "label": "超解像の方式",
+      "labelKey": "playerMpv.settings.superResolutionMethod.label",
+      "description": "NVIDIA は、NVIDIA App の「ビデオ」で「スーパーレゾリューション」をオンにしておきます。",
+      "descriptionKey": "playerMpv.settings.superResolutionMethod.description",
+      "options": [
+        {
+          "label": "NVIDIA",
+          "labelKey": "playerMpv.settings.superResolutionMethod.options.nvidia",
+          "value": "nvidia"
+        },
+        {
+          "label": "Intel",
+          "labelKey": "playerMpv.settings.superResolutionMethod.options.intel",
+          "value": "intel"
+        }
+      ],
+      "default": "nvidia"
+    },
+    "upscale_shader": {
+      "type": "boolean",
+      "label": "アップスケーラー",
+      "labelKey": "playerMpv.settings.upscaleShader.label",
+      "description": "GPU のシェーダーで拡大しながら高画質にします。アニメ・絵に向いています。ビューアーのボタンでも切り替えられます。",
+      "descriptionKey": "playerMpv.settings.upscaleShader.description",
+      "default": false
+    },
+    "upscale_shader_preset": {
+      "type": "select",
+      "label": "使用アップスケーラー",
+      "labelKey": "playerMpv.settings.upscaleShaderPreset.label",
+      "description": "「参照…」で自分のシェーダー（.glsl）を足せます。HQ が重いときは Fast を。",
+      "descriptionKey": "playerMpv.settings.upscaleShaderPreset.description",
+      "default": "anime4k-hq",
+      "optionsFrom": {
+        "api": "player:mpv.shaderPresets",
+        "path": "presets",
+        "value": "id",
+        "label": "label",
+        "allowCustom": false,
+        "import": {
+          "api": "player:mpv.importShader",
+          "extensions": [
+            "glsl"
+          ],
+          "multiple": true
+        },
+        "remove": {
+          "api": "player:mpv.removeShader"
+        }
+      }
+    }
+  },
+  "group": "player",
+  "tags": [
+    "player",
+    "video",
+    "mpv",
+    "wmv",
+    "flv",
+    "avi",
+    "super-resolution",
+    "upscale",
+    "anime4k",
+    "shader"
+  ],
+  "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"2\" y=\"4\" width=\"20\" height=\"16\" rx=\"2\" stroke=\"currentColor\" stroke-width=\"1.5\"/><path d=\"M10 9l5 3-5 3V9z\" fill=\"currentColor\"/></svg>"
+}

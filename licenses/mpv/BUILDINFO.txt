@@ -1,0 +1,87 @@
+libmpv (mpv 0.42.0) for the WhiteCanvas "mpv Player" extension (Windows x64)
+
+License: GNU Lesser General Public License version 2.1 or later (see licenses/).
+Built with: FFmpeg 8.1.3, dav1d 1.5.4, zlib 1.3.2, nv-codec-headers 12.1.14.0,
+  libass 0.17.5, FreeType 2.15.0, FriBidi 1.0.18, HarfBuzz 15.2.0,
+  libplacebo 7.387.0, shaderc 2026.4, SPIRV-Cross vulkan-sdk-1.4.363.0,
+  glslang e1b562a8bed273a02f30b59b66a5d499793cede5, SPIRV-Tools ef96ed763b43b59b33b31b362f09a02b729fa1c9, SPIRV-Headers 04fd3caa1e8267e4d95c806cad901181728e1006,
+  Vulkan-Headers 74d8a6cb930c68ef617b202c3ff3c59d919e086b (headers only)
+
+mpv meson options:
+  -Dgpl=false
+  -Dlibmpv=true
+  -Dcplayer=false
+  -Dbuild-date=false
+  -Dd3d11=enabled
+  -Dshaderc=enabled
+  -Dspirv-cross=enabled
+  -Dgl=disabled
+  -Dvulkan=disabled
+  -Degl-angle=disabled
+  -Dlua=disabled
+  -Djavascript=disabled
+  -Dcplugins=disabled
+  -Dzlib=enabled
+  -Diconv=disabled
+  -Duchardet=disabled
+  -Dlcms2=disabled
+  -Dlibarchive=disabled
+  -Drubberband=disabled
+  -Dzimg=disabled
+  -Djpeg=disabled
+  -Dlibcurl=disabled
+  -Dvapoursynth=disabled
+  -Dlibbluray=disabled
+  -Dlibavdevice=disabled
+  -Dsdl2-gamepad=disabled
+  -Dopenal=disabled
+  -Dmanpage-build=disabled
+  -Dhtml-build=disabled
+  -Dpdf-build=disabled
+
+FFmpeg configure flags:
+  --prefix=<prefix>
+  --target-os=mingw32
+  --arch=x86_64
+  --cross-prefix=x86_64-w64-mingw32-
+  --cc=x86_64-w64-mingw32-gcc-posix
+  --cxx=x86_64-w64-mingw32-g++-posix
+  --pkg-config=pkg-config
+  --pkg-config-flags=--static
+  --enable-static
+  --disable-shared
+  --disable-debug
+  --disable-doc
+  --disable-programs
+  --disable-autodetect
+  --enable-w32threads
+  --enable-zlib
+  --enable-libdav1d
+  --enable-d3d11va
+  --enable-dxva2
+  --enable-ffnvcodec
+  --enable-cuda
+  --enable-cuvid
+  --enable-nvdec
+  --extra-cflags=-I<prefix>/include
+  --extra-ldflags=-L<prefix>/lib
+
+Source archives (sha256):
+686616b7c69eb88d44459391ab25cac13b6647a3b288835c5784e71c1514a5c5  ./dav1d-1.5.4.tar.xz
+7138d28c96d9d3e3af4ee3d8cad72741f8ffb40da90c1112235dea3ecd3178a3  ./ffmpeg-8.1.3.tar.xz
+87c7f1f8699b91e89f773f7dcfa505b044e1dae67f62a55d4e29c3afdcac4fb8  ./freetype-VER-2-15-0.tar.gz
+1de5e8073d035388b71d0b2d452b1da1f8caeea8a7702997b401fe1b6250727f  ./fribidi-1.0.18.tar.xz
+907174a24713c6202c146f164bf81783f1fbc79c8cb821a30f18f159eb980312  ./glslang-e1b562a8bed273a02f30b59b66a5d499793cede5.tar.gz
+e2ec49090744383cdbe7df808c1cedaafba06a97be8dc4211fe546ba585f12cb  ./harfbuzz-15.2.0.tar.xz
+b88a20dcc2e34072fcf4159325bc6c34cd4b29a81a8b83d15d2f28ba561da296  ./jinja-15206881c006c79667fe5154fe80c01c65410679.tar.gz
+2dca25c0e0c837ddf00b52011b3f82cac1e4ddd3ad018227806b0c2288864acc  ./libass-0.17.5.tar.xz
+f9e62d3774a9c4cfd198ec3abaa88294aaade2e31c04d5ab02bcf4abc98b1df5  ./libplacebo-v7.387.0.tar.gz
+da7c010c9c81a66ac73036558c1fcb6212b50482f43211cd1254035b94f82414  ./markupsafe-297fc8e356e6836a62087949245d09a28e9f1b13.tar.gz
+bcfebbfa2b65a6d88dc97ea18117831072373e38b5785a2afb874ed4df5070dd  ./mpv-v0.42.0.tar.gz
+2fefaa227d2a3b4170797796425a59d1dd2ed5fd231db9b4244468ba327acd0b  ./nv-codec-headers-n12.1.14.0.tar.gz
+f06ce5bcca94e5df7f34e115743597d0ad2e13c5fe9213c67dc8c76031241947  ./shaderc-v2026.4.tar.gz
+f708982e88b763ef5b0394ed468fc2c3628f68cdab89f2e7a946cd628c04e721  ./spirv-cross-vulkan-sdk-1.4.363.0.tar.gz
+392f4801409aad9c4f1b77745f179952fd6264e4c8bd0fc1bc45dfa6807bf6d0  ./spirv-headers-04fd3caa1e8267e4d95c806cad901181728e1006.tar.gz
+82c62146083fd558735a3171cf97cfc47903ca7d368482e87f94bd44883c0f00  ./spirv-tools-ef96ed763b43b59b33b31b362f09a02b729fa1c9.tar.gz
+75967a8288ff16044a86d1af462b96d2e75c435937efb75f2bb4102ab0382f29  ./vulkan-headers-74d8a6cb930c68ef617b202c3ff3c59d919e086b.tar.gz
+bb329a0a2cd0274d05519d61c667c062e06990d72e125ee2dfa8de64f0119d16  ./zlib-1.3.2.tar.gz

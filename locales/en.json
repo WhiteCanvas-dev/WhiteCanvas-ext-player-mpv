@@ -1,0 +1,22 @@
+{
+  "playerMpv.manifest.name": "Video Player Extension (mpv)",
+  "playerMpv.manifest.description": "Plays videos the app cannot play (wmv, flv, avi and more) with mpv, and enhances old videos with GPU super resolution (NVIDIA RTX Video Super Resolution / Intel VSR) or upscalers (Anime4K, ArtCNN or your own). Nothing is converted.",
+  "playerMpv.settings.mode.label": "Videos played with mpv",
+  "playerMpv.settings.mode.description": "\"Only formats the app cannot play\" uses the built-in player as usual and sends only the videos it fails to play to mpv. Super resolution and the upscaler only apply to videos played with mpv.",
+  "playerMpv.settings.mode.options.fallback": "Only formats the app cannot play",
+  "playerMpv.settings.mode.options.all": "All videos",
+  "playerMpv.settings.hwdec.label": "Decode on the GPU",
+  "playerMpv.settings.hwdec.description": "Turn off to decode on the CPU only. Try this if the picture is corrupted.",
+  "playerMpv.settings.superResolution.label": "Super resolution (upscaling)",
+  "playerMpv.settings.superResolution.description": "Enlarges videos smaller than the screen with the GPU video processor while making them sharper. You can also switch it with the viewer button.",
+  "playerMpv.settings.superResolutionMethod.label": "Super resolution method",
+  "playerMpv.settings.superResolutionMethod.description": "For NVIDIA, turn on \"Super Resolution\" under Video in the NVIDIA App.",
+  "playerMpv.settings.superResolutionMethod.options.nvidia": "NVIDIA",
+  "playerMpv.settings.superResolutionMethod.options.intel": "Intel",
+  "playerMpv.settings.upscaleShader.label": "Upscaler",
+  "playerMpv.settings.upscaleShader.description": "Enlarges the video with GPU shaders while making it sharper. Suited to anime and drawings. You can also switch it with the viewer button.",
+  "playerMpv.settings.upscaleShaderPreset.label": "Upscaler to use",
+  "playerMpv.settings.upscaleShaderPreset.description": "Use \"Browse…\" to add your own shaders (.glsl). If HQ is too heavy, try Fast.",
+  "playerMpv.toggle.superResolution": "Super resolution",
+  "playerMpv.toggle.aiUpscale": "Upscaler"
+}

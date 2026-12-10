@@ -1,0 +1,20 @@
+[
+  {
+    "name": "Anime4K (GLSL shaders)",
+    "version": "4.0.1",
+    "license": "MIT",
+    "url": "https://github.com/bloc97/Anime4K",
+    "file": "shaders/anime4k/Anime4K_Upscale_CNN_x2_VL.glsl",
+    "licenseFile": "third-party/anime4k/LICENSE",
+    "kind": "shader"
+  },
+  {
+    "name": "ArtCNN (GLSL shader C4F16)",
+    "version": "1.6.2",
+    "license": "MIT",
+    "url": "https://github.com/Artoriuz/ArtCNN",
+    "file": "shaders/artcnn/ArtCNN_C4F16.glsl",
+    "licenseFile": "third-party/artcnn/LICENSE",
+    "kind": "shader"
+  }
+]

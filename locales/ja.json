@@ -1,0 +1,22 @@
+{
+  "playerMpv.manifest.name": "動画プレーヤー拡張（mpv）",
+  "playerMpv.manifest.description": "アプリの中で再生できない形式の動画（wmv・flv・avi など）を mpv で再生し、古い動画を GPU の超解像（NVIDIA RTX Video Super Resolution / Intel VSR）やアップスケーラー（Anime4K・ArtCNN・自分で入れたシェーダー）で高画質にして再生します。変換はしません。",
+  "playerMpv.settings.mode.label": "mpv で再生する動画",
+  "playerMpv.settings.mode.description": "「再生できない形式だけ」では、ふだんはアプリの中のプレーヤーを使い、再生できなかった動画だけを mpv に回します。超解像とアップスケーラーは、mpv で再生する動画にだけ効きます。",
+  "playerMpv.settings.mode.options.fallback": "アプリが再生できない形式だけ",
+  "playerMpv.settings.mode.options.all": "すべての動画",
+  "playerMpv.settings.hwdec.label": "GPU で復号する",
+  "playerMpv.settings.hwdec.description": "オフにすると CPU だけで復号します。映像が乱れるときに試してください。",
+  "playerMpv.settings.superResolution.label": "超解像（高画質化）",
+  "playerMpv.settings.superResolution.description": "GPU の映像処理で、画面より小さい動画を拡大しながら高画質にします。ビューアーのボタンでも切り替えられます。",
+  "playerMpv.settings.superResolutionMethod.label": "超解像の方式",
+  "playerMpv.settings.superResolutionMethod.description": "NVIDIA は、NVIDIA App の「ビデオ」で「スーパーレゾリューション」をオンにしておきます。",
+  "playerMpv.settings.superResolutionMethod.options.nvidia": "NVIDIA",
+  "playerMpv.settings.superResolutionMethod.options.intel": "Intel",
+  "playerMpv.settings.upscaleShader.label": "アップスケーラー",
+  "playerMpv.settings.upscaleShader.description": "GPU のシェーダーで拡大しながら高画質にします。アニメ・絵に向いています。ビューアーのボタンでも切り替えられます。",
+  "playerMpv.settings.upscaleShaderPreset.label": "使用アップスケーラー",
+  "playerMpv.settings.upscaleShaderPreset.description": "「参照…」で自分のシェーダー（.glsl）を足せます。HQ が重いときは Fast を。",
+  "playerMpv.toggle.superResolution": "超解像",
+  "playerMpv.toggle.aiUpscale": "アップスケーラー"
+}
